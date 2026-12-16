@@ -1,0 +1,50 @@
+{
+  "counts_with_multiplicity": {
+    "coincident_nonanchor": 31590,
+    "distinct_product_fibers": 5028,
+    "flat_pairs": 2091,
+    "grids": 5594,
+    "grids_smaller_than_slope_set": 923,
+    "input_pairs": 1675,
+    "max_input_label": 1024,
+    "mixed_moment_tests": 7493,
+    "negative_slope_pairs": 1604,
+    "ordered_lifts": 50984,
+    "rich_dyadic_bins": 3238,
+    "singleton_lines": 90414,
+    "sum_zero_pairs": 1352,
+    "zero_certain": 161,
+    "zero_partial": 1301
+  },
+  "negative_controls": {
+    "collision_shortcut_changes_probability_of_2": [
+      "1/2",
+      "2/3"
+    ],
+    "seven_point_no_error_fails": {
+      "product": {
+        "K": "349191223600299486049698398076928",
+        "K^11 > 7^392": true,
+        "count_histogram": {
+          "13": 1,
+          "2": 6,
+          "4": 6
+        }
+      },
+      "sum": {
+        "K": "13382238623132370862080000000000",
+        "K^11 > 7^392": true,
+        "count_histogram": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 2,
+          "7": 1
+        }
+      }
+    }
+  },
+  "scope": "finite deterministic tests; not a theorem prover"
+}

@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{An asymmetric entropic sum--product inequality\\
+via crossed anchors}
+\author{}
+\date{\small AMI-006 Research Report, version 1.0 (2026)\\
+Attention Mathematics Research Institute (independent research project)\\
+Project initiator and maintainer: Zhang Xun (not a proof author)}
+\hypersetup{pdftitle={An asymmetric entropic sum-product inequality via crossed anchors},pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent discrete real random variables \(X,Y\) of finite Shannon entropy, we prove that
+\[
+8H(X+Y)+3H(XY)
+\ge 7\bigl(H(X)+H(Y)\bigr)-C\log_2\bigl(2+H(X)+H(Y)\bigr)
+\]
+with an absolute constant \(C\). In the identically distributed case this yields
+a leading coefficient of \(14/11\) for the larger of the two output entropies,
+compared with \(8/7\) in Li's Theorem~1.5. The proof lifts two posterior samples
+on a common product fibre to a collinear triple. Matching each translation
+coordinate to the opposite input law makes the relevant slope set small
+enough for a mixed cubic incidence bound on probability layers. An atom at zero is allowed, as is countable support.
+\end{abstract}
+
+\section{Introduction}
+In the entropic sum--product problem, two independent copies of a discrete
+real law are added and multiplied. Li \cite[Theorem~1.5]{li} obtained
+\(\max\{H(X+Y),H(XY)\}\ge(8/7)H(X)-O(\log H(X))\) for identically
+distributed inputs of sufficiently large finite entropy, including laws
+with an atom at zero. Earlier bounds involving min-entropy
+\cite{ggk} do not alone provide such a universal linear gain in Shannon
+entropy. We prove a weighted inequality without requiring identical laws.
+
+\begin{theorem}\label{main}
+Let \(X,Y\) be independent discrete real random variables with
+\(t=H(X)+H(Y)<\infty\), and let the logarithms used in entropy be base two.
+There is an absolute constant \(C\) such that
+\[
+ 8H(X+Y)+3H(XY)\ge 7t-C\log_2(2+t).
+\]
+In particular, for identically distributed inputs of entropy \(h\),
+\[
+ \max\{H(X+Y),H(XY)\}\ge \tfrac{14}{11}h-O(\log_2(2+h)).
+\]
+\end{theorem}
+
+The comparison is to the coefficient in Li's cited theorem, not a claim of
+priority or pointwise superiority at every finite \(h\). This result does not
+imply Li's Conjecture~1.10, whose stronger trade-off would give \(4/3\).
+For uniform laws the entropies are bounded above by logarithms of the
+corresponding sumset and product-set sizes. The resulting finite-set bound
+does not improve the classical result of Solymosi \cite{solymosi}.
+The geometric construction follows the collinear-triple approach of
+Elekes and Ruzsa \cite{er}. The mixed-law matching and Shannon entropy
+accounting are the steps at issue here.
+
+\section{Cubic incidence moments}
+For a finite nonempty Cartesian grid \(G\subset\R^2\) and a finite set
+\(\Lambda\subset\R\setminus\{0\}\) of slopes, write \(k_G(\ell)=|G\cap\ell|\).
+Only lines of slopes in \(\Lambda\) are used. In particular all lines
+are neither horizontal nor vertical.
+\begin{lemma}\label{inc}
+Let \(d=|\Lambda|\), and for three grids \(G_i\) choose real numbers
+\(D_i\ge\max\{1,d,|G_i|\}\), \(i=0,1,2\). Then
+\[
+ \sum_{\ell} k_{G_0}(\ell)k_{G_1}(\ell)k_{G_2}(\ell)
+ \ll (D_0D_1D_2)^{2/3}\prod_{i=0}^2(\log_2(2D_i))^{1/3}.
+\]
+The implicit constant is absolute.
+\end{lemma}
+\begin{proof}
+Put \(n=|G|\) for one grid. An allowed line contains at most
+\(\min\{|\pi_1 G|,|\pi_2 G|\}\le\sqrt n\) points. The
+Szemer\'edi--Trotter theorem \cite{st} bounds the number of \(r\)-rich
+lines by \(O(n^2/r^3+n/r)=O(n^2/r^3)\) for \(2\le r\le\sqrt n\).
+To see the first bound directly, apply the incidence theorem to the
+\(r\)-rich lines and absorb the linear term in the number of lines for
+\(r\) larger than an absolute constant. For bounded \(r\ge2\), count
+pairs of points. Dyadic summation therefore accounts for the cubic
+moment on lines hitting at least twice, with total
+\(O(n^2\log_2(2n))\). The lines hitting once contribute at most \(nd\),
+since each point lies on exactly one line of each allowed slope.
+H\"older's inequality now proves the mixed estimate. Only the finite
+union of the lines hitting the three grids is needed.
+\end{proof}
+
+\section{Flat nonzero laws}
+Assume for the moment that the supports \(A,B\subset\R\setminus\{0\}\)
+are finite of sizes \(a,b\), and each maximum atom is bounded by
+\(2/a,2/b\), respectively. Write \(S=H(X+Y)\), \(M=H(XY)\).
+Take the independent pair \((X_1,Y_1)\); conditional on its product
+\(Z=X_1Y_1\), take an independent posterior sample \((X_2,Y_2)\) of
+the pair with the same \(Z\). Each pair has the original joint input law unconditionally. More
+explicitly, if \(a_i=(x_i,y_i)\) and \(p_{XY}\) is the joint input mass
+function, the law of the two pairs at \((a_1,a_2)\) is
+\(p_{XY}(a_1)p_{XY}(a_2)/\Pr(Z=z)\) when both products equal
+\(z\) and \(\Pr(Z=z)>0\), and zero otherwise. Take independent anchors \(U\sim Y\)
+and \(V\sim X\), independent of the pairs. Define
+\[
+ P_0=(U,V),\quad P_1=(U+X_1,V+Y_2),\quad
+ P_2=(U+X_2,V+Y_1).
+\]
+The map from the six variables to the ordered triple is injective, with
+inverse given by coordinate subtraction. The product constraint implies
+collinearity and common slope \(Y_2/X_1=Y_1/X_2\in B/A\). The line
+through \(P_0,P_1\) is unique because \(X_1\ne0\); coincidences
+\(P_1=P_2\) cause no difficulty. The entropy of the triple is
+\begin{equation}\label{triple}
+ H(P_0,P_1,P_2)=t+H(Z)+2H(X,Y\mid XY)=3t-M.
+\end{equation}
+
+Every coordinate of \(P_1,P_2\) has the sum distribution \(p\);
+no joint independence of those four coordinates is asserted.
+At an attained value \(s\), use \(j(s)=\lceil-\log_2 p(s)\rceil\).
+At most \(2^j\) values can carry label \(j\). Independence and
+convolution show \(p(s)\le2/\max(a,b)\). Thus for the four labels
+\(J_1,J_2,J_3,J_4\) and their sum \(J\), the three grids in any
+nonempty conditioning cell have the bounds
+\[
+ D_0=ab,\qquad D_1=4\,2^{J_1+J_2},\qquad D_2=4\,2^{J_3+J_4}.
+\]
+Each \(D_i\) dominates both the corresponding grid size and \(ab\)
+because \(2^{J_i}\ge\max(a,b)/2\). The slope set has at most \(ab\)
+elements. Counting the triples using Lemma~\ref{inc} and taking
+logarithms bounds their conditional entropy by
+\[
+ \tfrac23(\log_2(ab)+4+J)+O(1+\log_2(2+\log_2(ab)+J)).
+\]
+
+For a nonnegative integer-valued label \(L\) of finite mean \(m\),
+comparison with the geometric law of that mean gives
+\(H(L)\le\log_2(1+m)+\log_2 e\). Indeed its cross-entropy is
+\(\log_2(1+m)+m\log_2(1+1/m)\) for \(m>0\), and \(m=0\) is
+trivial. Here \(\E J\le4S+4\), and the four labels together have
+entropy \(O(\log_2(2+t))\), since \(S\le t\).
+The flatness assumptions also imply \(\log_2(ab)\le t+2\).
+Average the conditional bound and use Jensen's inequality for its
+logarithmic error. Then \eqref{triple} gives
+\[
+ 3t-M\le\tfrac23(t+4S)+O(\log_2(2+t)).
+\]
+Rearranging proves the desired inequality for the flat nonzero laws.
+
+\section{General inputs}
+First suppose that both laws are nonzero almost surely. Partition the
+support of each input \(W\) using the label
+\(I_W=\lfloor-\log_2\Pr(W=w)\rfloor\) at \(W=w\).
+Every nonempty layer is finite and has maximum conditional atom at
+most twice the reciprocal of its size. The conditional law given
+both labels remains independent. Write \(t_\lambda\) for the sum
+of the two conditional input entropies on label pair \(\lambda\).
+In each such layer the output labels are formed using that layer's
+conditional convolution, not the unconditional sum law.
+Averaging the flat bound yields
+\[
+ 8S+3M\ge 7\,\E t_\lambda-O(\E\log_2(2+t_\lambda)).
+\]
+Here conditioning reduces the output entropies and
+\(\E t_\lambda=t-H(I_X)-H(I_Y)\). Each input label costs
+\(O(\log_2(2+H(W)))\) by the geometric bound; the mean of the log
+error is bounded by \(\log_2(2+t)\) by Jensen. Every term is
+well-defined since the original joint input entropy is finite.
+There is no limiting step over support sizes.
+
+For possible zero atoms put \(q=\Pr(X\ne0)\), \(r=\Pr(Y\ne0)\).
+Use primes for entropies of the conditional nonzero laws or their
+independent sum and product, and set unused terms to zero.
+Conditioning on both nonzero indicators gives
+\[
+ S\ge q(1-r)h'_X+r(1-q)h'_Y+qrS',\qquad M\ge qrM'.
+\]
+If \(qr=0\) only the indicated single-input terms remain and directly
+give the required bound. Otherwise apply the nonzero result.
+Because \(8\ge7\), the weighted lower bound is
+\[
+ 7(qh'_X+rh'_Y)-O(qr\log_2(2+h'_X+h'_Y)).
+\]
+The identities \(qh'_X=H(X)-h_2(q)\) and
+\(rh'_Y=H(Y)-h_2(r)\), where \(h_2\le1\) is binary entropy,
+cost only an additive constant. Also, for \(z\ge0\) and \(s\in[0,1]\),
+\(s\log_2(2+z)\le\log_2(2+sz)\) by concavity, and
+\(qr(h'_X+h'_Y)\le t\). This concludes the proof.
+The identically distributed claim follows by bounding the weighted
+sum above by \(11\max\{S,M\}\).
+
+\section*{Verification and disclosure}
+OpenAI GPT-6.3 Astra research sessions generated the initial proof,
+a separate written reconstruction, and an adversarial check. ChatGPT
+Work performed an additional AI-based internal review. OpenAI's
+assistant tools also contributed to manuscript preparation, reference
+checking, and reproduction. These were not external human peer
+reviews. Finite scripts check specific examples and intermediate
+identities. A Lean 4 companion verifies named finite geometric and
+counting results, with the rich-line bound for the cubic moment taken
+as a hypothesis; it does not formalize the entropy theorem. The
+companion disclosure describes the roles and the verification limits.
+AMI is an independent project, not an institutional affiliation or an
+author byline. The targeted literature check is not a priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{er} G. Elekes and I. Z. Ruzsa, Few sums, many products,
+\emph{Studia Sci. Math. Hungar.} \textbf{40} (2003), 301--308.
+\href{https://doi.org/10.1556/SScMath.40.2003.3.4}{doi:10.1556/SScMath.40.2003.3.4}.
+\bibitem{ggk} L. Gavalakis, M. K. Goh and I. Kontoyiannis,
+Entropy lower bounds and sum-product phenomena,
+\href{https://arxiv.org/abs/2604.20233v3}{arXiv:2604.20233v3} (2026).
+\bibitem{li} R. Li, The entropic sum-product phenomenon,
+\href{https://arxiv.org/abs/2607.29042v1}{arXiv:2607.29042v1} (2026).
+\bibitem{solymosi} J. Solymosi, Bounding multiplicative energy by the sumset,
+\emph{Adv. Math.} \textbf{222} (2009), 402--408.
+\href{https://arxiv.org/abs/0806.1040}{arXiv:0806.1040}.
+\bibitem{st} E. Szemer\'edi and W. T. Trotter Jr.,
+Extremal problems in discrete geometry,
+\emph{Combinatorica} \textbf{3} (1983), 381--392.
+\href{https://doi.org/10.1007/BF02579194}{doi:10.1007/BF02579194}.
+\end{thebibliography}
+\end{document}

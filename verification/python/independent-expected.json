@@ -1,0 +1,11 @@
+{
+  "coincidences": 18769,
+  "d_gt_n": 225,
+  "flat_pairs": 1156,
+  "label_cells": 1682,
+  "law_pairs": 100,
+  "rectangles": 225,
+  "singleton_only": 124,
+  "triples": 30029,
+  "zero_only_input": 19
+}

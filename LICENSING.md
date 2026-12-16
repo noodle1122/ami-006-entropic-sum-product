@@ -1,0 +1,5 @@
+# Licensing and third-party materials
+
+Version 1.0 does not grant a new open license for the report, LaTeX source, companion documentation, verification code or bundled test data. CC BY 4.0 for cleared manuscript material and MIT for cleared original verification code are possible later choices, not grants made by this notice. AMI does not assert copyright over mathematical results or AI-generated material that is not protected by applicable law. This notice does not restrict existing permissions, public-domain material, statutory exceptions, or rights granted under the hosting platform's terms.
+
+The verification package imports Mathlib and pins dependencies; it does not redistribute their source, binaries or caches. Mathlib's [upstream license](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/LICENSE) and the respective upstream terms apply to those dependencies. Bibliographic references are not bundled third-party papers or licensed by AMI. The PDF includes typesetting font resources; those are not offered under an AMI license.
